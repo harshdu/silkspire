@@ -1,0 +1,27 @@
+{% doc %}
+  Displays a Best Seller badge when the product is in the store-wide top 10 add-to-cart list.
+  The list is selected by the merchant or supplied by an external analytics sync.
+  @param {product} badge_product - Product to check.
+{% enddoc %}
+{%- if settings.best_seller_badge_enabled and badge_product != blank -%}
+  {%- liquid
+    assign top_products = settings.best_seller_products
+    if settings.best_seller_source == 'synced'
+      assign synced_products = shop.metafields.custom.top_added_to_cart_products
+      assign top_products = nil
+      if synced_products.type == 'list.product_reference'
+        assign top_products = synced_products.value
+      endif
+    endif
+    assign show_best_seller = false
+    for top_product in top_products limit: 10
+      if top_product.id == badge_product.id
+        assign show_best_seller = true
+        break
+      endif
+    endfor
+  -%}
+  {%- if show_best_seller -%}
+    <span class="badge badge--best-seller color-{{ settings.best_seller_badge_color_scheme }}">Best Seller</span>
+  {%- endif -%}
+{%- endif -%}
