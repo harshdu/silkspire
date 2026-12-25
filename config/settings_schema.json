@@ -1263,6 +1263,40 @@
         "id": "sold_out_badge_color_scheme",
         "label": "t:settings_schema.badges.settings.sold_out_badge_color_scheme.label",
         "default": "scheme-3"
+      },
+      {
+        "type": "header",
+        "content": "Best Seller badge"
+      },
+      {
+        "type": "checkbox",
+        "id": "best_seller_badge_enabled",
+        "label": "Show Best Seller badge",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "best_seller_source",
+        "label": "Top products source",
+        "options": [
+          { "value": "manual", "label": "Select from analytics report" },
+          { "value": "synced", "label": "Synced store metafield" }
+        ],
+        "default": "manual",
+        "info": "Use an external analytics sync to populate custom.top_added_to_cart_products in synced mode."
+      },
+      {
+        "type": "product_list",
+        "id": "best_seller_products",
+        "label": "Top 10 products by Add to Cart",
+        "limit": 10,
+        "info": "Select the top products by cart additions from your Shopify Analytics report. Used only in manual mode."
+      },
+      {
+        "type": "color_scheme",
+        "id": "best_seller_badge_color_scheme",
+        "label": "Best Seller badge color scheme",
+        "default": "scheme-5"
       }
     ]
   },
