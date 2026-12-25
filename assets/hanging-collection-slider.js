@@ -11,12 +11,17 @@ if (!customElements.get('hanging-collection-slider')) {
       if (!this.track || !this.items.length) return;
 
       this.addEventListener('click', (event) => {
-        const button = event.target.closest('.hanging-rail__garment');
-        if (!button || (this.slider && !this.slider.slick('getSlick').shouldClick)) return;
-        if (button.hasAttribute('aria-pressed')) {
-          button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+        const garment = event.target.closest('.hanging-rail__garment');
+        if (!garment) return;
+        if (this.slider && !this.slider.slick('getSlick').shouldClick) {
+          event.preventDefault();
+          return;
         }
-        this.select(button.closest('.hanging-rail__item'));
+        // Product images are native links; only unassigned placeholders retain tap-to-flip.
+        if (garment.hasAttribute('aria-pressed')) {
+          garment.setAttribute('aria-pressed', String(garment.getAttribute('aria-pressed') !== 'true'));
+        }
+        this.select(garment.closest('.hanging-rail__item'));
       }, options);
       this.items.forEach((item) => {
         item.addEventListener('pointerenter', () => this.select(item), options);
