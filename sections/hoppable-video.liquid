@@ -194,7 +194,9 @@
       </div>
 
 
-      <div class="dwell-sv-modal" data-sv-modal hidden>
+      <div class="dwell-sv-modal" data-sv-modal role="dialog" aria-modal="true" aria-label="Shoppable videos" hidden>
+        <div class="dwell-sv-modal-overlay" data-sv-overlay></div>
+        <div class="dwell-sv-modal-shell">
         <button
           type="button"
           class="dwell-sv-modal-close"
@@ -205,8 +207,10 @@
         </button>
 
 
-        <div class="dwell-sv-modal-overlay" data-sv-overlay></div>
-
+        <div class="dwell-sv-modal-navigation" data-sv-modal-navigation hidden>
+          <button type="button" data-sv-modal-prev aria-label="Previous video">‹</button>
+          <button type="button" data-sv-modal-next aria-label="Next video">›</button>
+        </div>
 
         <div class="dwell-sv-modal-content">
           {% for block in section.blocks %}
@@ -230,6 +234,7 @@
                       image_size: '900x',
                       autoplay: false,
                       loop: true,
+                      playsinline: true,
                       muted: false,
                       controls: true
                   }}
@@ -254,6 +259,8 @@
                       loading="lazy"
                     ></iframe>
                   {% endif %}
+                  <span class="dwell-sv-swipe-edge dwell-sv-swipe-edge-left" aria-hidden="true"></span>
+                  <span class="dwell-sv-swipe-edge dwell-sv-swipe-edge-right" aria-hidden="true"></span>
                 {% elsif block.settings.poster != blank %}
                   <img
                     src="{{ block.settings.poster | image_url: width: 900 }}"
@@ -337,6 +344,7 @@
             </div>
           {% endfor %}
         </div>
+        </div>
       </div>
     {% else %}
       <div class="dwell-sv-empty">
@@ -351,7 +359,7 @@
 
 <style>
   #{{ section_id }},
-  #{{ section_id }} * {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) * {
     box-sizing: border-box;
   }
 
@@ -511,7 +519,7 @@
 
 
   #{{ section_id }} .dwell-sv-product-image,
-  #{{ section_id }} .dwell-sv-modal-product-img {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-img {
     flex: 0 0 54px;
     width: 54px;
     height: 54px;
@@ -524,7 +532,7 @@
 
 
   #{{ section_id }} .dwell-sv-product-image img,
-  #{{ section_id }} .dwell-sv-modal-product-img img {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-img img {
     width: 100%;
     height: 100%;
     display: block;
@@ -533,14 +541,14 @@
 
 
   #{{ section_id }} .dwell-sv-product-info,
-  #{{ section_id }} .dwell-sv-modal-product-info {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-info {
     flex: 1;
     min-width: 0;
   }
 
 
   #{{ section_id }} .dwell-sv-product-title,
-  #{{ section_id }} .dwell-sv-modal-product-title {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-title {
     display: -webkit-box;
     margin: 0;
     color: {{ section.settings.text_color }};
@@ -555,13 +563,13 @@
 
 
   #{{ section_id }} .dwell-sv-product-title:hover,
-  #{{ section_id }} .dwell-sv-modal-product-title:hover {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-title:hover {
     text-decoration: none;
     color: {{ section.settings.text_color }};
   }
 
 
-  #{{ section_id }} .dwell-sv-price-row {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-price-row {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -570,7 +578,7 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-price {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-price {
     color: {{ section.settings.text_color }};
     font-size: 13px;
     line-height: 1.2;
@@ -578,7 +586,7 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-compare {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-compare {
     color: {{ section.settings.muted_text_color }};
     font-size: 12px;
     line-height: 1.2;
@@ -586,7 +594,7 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-add-btn {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-add-btn {
     width: calc(100% - 20px);
     min-height: 38px;
     margin: 0 10px 10px;
@@ -609,20 +617,20 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-add-btn:hover {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-add-btn:hover {
     background: {{ section.settings.button_hover_background }};
     color: {{ section.settings.button_text_color }} !important;
     text-decoration: none !important;
   }
 
 
-  #{{ section_id }} .dwell-sv-add-btn:disabled {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-add-btn:disabled {
     opacity: 0.65;
     cursor: not-allowed;
   }
 
 
-  #{{ section_id }} .dwell-sv-soldout {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-soldout {
     opacity: 0.65;
   }
 
@@ -632,13 +640,13 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-modal[hidden],
-  #{{ section_id }} .dwell-sv-modal-panel[hidden] {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal[hidden],
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-panel[hidden] {
     display: none !important;
   }
 
 
-  #{{ section_id }} .dwell-sv-modal {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal {
     position: fixed;
     inset: 0;
     z-index: 999999;
@@ -649,17 +657,24 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-overlay {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-overlay {
     position: absolute;
     inset: 0;
     background: rgba(0,0,0,0.72);
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-content {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-shell {
     position: relative;
     z-index: 2;
     width: min(100%, 920px);
+    min-width: 0;
+  }
+
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
     max-height: 92vh;
     overflow: auto;
     border-radius: 16px;
@@ -667,7 +682,7 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-close {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-close {
     position: fixed;
     z-index: 3;
     top: 18px;
@@ -684,15 +699,15 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-video {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video {
     width: 100%;
     background: #6F4E37;
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-video video,
-  #{{ section_id }} .dwell-sv-modal-video iframe,
-  #{{ section_id }} .dwell-sv-modal-video img {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video video,
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video iframe,
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video img {
     display: block;
     width: 100%;
     height: auto;
@@ -703,12 +718,12 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-product {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product {
     padding: 14px;
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-product-row {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-row {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -716,14 +731,14 @@
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-product-img {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product-img {
     flex-basis: 64px;
     width: 64px;
     height: 64px;
   }
 
 
-  #{{ section_id }} .dwell-sv-modal-product .dwell-sv-add-btn {
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-product .dwell-sv-add-btn {
     width: 100%;
     margin: 0;
   }
@@ -792,6 +807,112 @@
     #{{ section_id }} {
       margin: {{ section.settings.margin_top_mobile }}px 0 {{ section.settings.margin_bottom_mobile }}px;
       padding: {{ section.settings.padding_top_mobile }}px 0 {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-navigation,
+  :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-swipe-edge {
+    display: none;
+  }
+
+  #{{ section_id }} .dwell-sv-video-button iframe,
+  #{{ section_id }} .dwell-sv-video-button video {
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 749px), screen and (hover: none) and (pointer: coarse) {
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal {
+      padding: 12px;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-overlay {
+      background: rgba(0, 0, 0, 0.58);
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-shell {
+      width: min(100%, 420px);
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-content {
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - max(32px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 24px));
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      isolation: isolate;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-close,
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-navigation button {
+      position: absolute;
+      z-index: 5;
+      top: 8px;
+      right: 8px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-navigation:not([hidden]) {
+      display: flex;
+      gap: 6px;
+      position: absolute;
+      z-index: 5;
+      top: 8px;
+      left: 8px;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-navigation button {
+      position: static;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-navigation button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video {
+      position: relative;
+      min-height: 56px;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video video,
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video iframe,
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-video img {
+      max-height: 64vh;
+      max-height: 64dvh;
+    }
+
+    /* Cross-origin players cannot forward touch events to the section.
+       Leave their center and bottom controls interactive. */
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-swipe-edge {
+      display: block;
+      position: absolute;
+      top: 54px;
+      bottom: 58px;
+      width: 18%;
+      z-index: 1;
+      touch-action: pan-y;
+    }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-swipe-edge-left { left: 0; }
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-swipe-edge-right { right: 0; }
+
+    :is(#{{ section_id }}, #{{ section_id }}-portal) .dwell-sv-modal-panel.is-leaving {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      pointer-events: none;
     }
   }
 </style>
@@ -873,73 +994,265 @@
     }
 
 
+    var panels = modal ? Array.from(modal.querySelectorAll('[data-sv-panel]')) : [];
+    var content = modal && modal.querySelector('.dwell-sv-modal-content');
+    var navigation = modal && modal.querySelector('[data-sv-modal-navigation]');
+    var modalPrev = modal && modal.querySelector('[data-sv-modal-prev]');
+    var modalNext = modal && modal.querySelector('[data-sv-modal-next]');
+    var mobile = window.matchMedia('(max-width: 749px), (hover: none) and (pointer: coarse)');
+    var activeIndex = -1;
+    var opener = null;
+    var portal = null;
+    var scrollState = null;
+    var animations = [];
+    var touch = null;
+    var mediaGeneration = 0;
+    var suppressClickUntil = 0;
+
+    function lockScroll() {
+      if (scrollState) return;
+      var root = document.documentElement;
+      var body = document.body;
+      scrollState = {
+        x: window.scrollX, y: window.scrollY,
+        overflow: root.style.overflow,
+        position: body.style.position, top: body.style.top,
+        left: body.style.left, width: body.style.width,
+        bodyOverflow: body.style.overflow,
+        mobile: mobile.matches
+      };
+      root.style.overflow = 'hidden';
+      if (scrollState.mobile) {
+        body.style.position = 'fixed';
+        body.style.top = -scrollState.y + 'px';
+        body.style.left = -scrollState.x + 'px';
+        body.style.width = '100%';
+        body.style.overflow = 'hidden';
+      }
+    }
+
+    function unlockScroll() {
+      if (!scrollState) return;
+      var state = scrollState;
+      scrollState = null;
+      var root = document.documentElement;
+      var body = document.body;
+      root.style.overflow = state.overflow;
+      if (state.mobile) {
+        body.style.position = state.position;
+        body.style.top = state.top;
+        body.style.left = state.left;
+        body.style.width = state.width;
+        body.style.overflow = state.bodyOverflow;
+        var behavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        window.scrollTo(state.x, state.y);
+        root.style.scrollBehavior = behavior;
+      }
+    }
+
     function stopModalMedia() {
       if (!modal) return;
-
-
+      mediaGeneration++;
       modal.querySelectorAll('video').forEach(function (video) {
         try {
           video.pause();
           video.currentTime = 0;
         } catch (e) {}
       });
-
-
-      modal.querySelectorAll('iframe').forEach(function (iframe) {
-        iframe.setAttribute('src', '');
+      modal.querySelectorAll('iframe[src]').forEach(function (iframe) {
+        iframe.removeAttribute('src');
       });
     }
 
-
-    function openModal(index) {
-      if (!modal) return;
-
-
-      stopModalMedia();
-
-
-      modal.querySelectorAll('[data-sv-panel]').forEach(function (panel) {
-        panel.hidden = panel.getAttribute('data-sv-panel') !== String(index);
-      });
-
-
-      modal.hidden = false;
-      document.documentElement.style.overflow = 'hidden';
-
-
-      var activePanel = modal.querySelector('[data-sv-panel="' + index + '"]');
-
-
-      if (activePanel) {
-        var video = activePanel.querySelector('video');
-        var iframe = activePanel.querySelector('iframe');
-
-
-        if (video) {
-          setTimeout(function () {
-            try {
-              video.play();
-            } catch (e) {}
-          }, 100);
+    function playPanel(panel) {
+      var video = panel.querySelector('video');
+      var iframe = panel.querySelector('iframe');
+      var generation = mediaGeneration;
+      if (video) {
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+        video.muted = false;
+        try {
+          // Keep playback in the original click/touch gesture for iOS Safari.
+          var playback = video.play();
+          if (playback && playback.catch) {
+            playback.catch(function () {
+              if (generation !== mediaGeneration || modal.hidden || panel !== panels[activeIndex]) return;
+              // Mobile browsers may block audible autoplay. Retry muted.
+              if (mobile.matches) {
+                video.muted = true;
+                try {
+                  var retry = video.play();
+                  if (retry && retry.catch) retry.catch(function () {});
+                } catch (e) {}
+              }
+            });
+          }
+        } catch (e) {}
+      }
+      if (iframe && iframe.getAttribute('data-src')) {
+        var src = iframe.getAttribute('data-src');
+        if (mobile.matches) {
+          src += src.indexOf('youtube.com') !== -1 ? '&mute=1' : '&muted=1&playsinline=1';
         }
-
-
-        if (iframe && iframe.getAttribute('data-src')) {
-          iframe.setAttribute('src', iframe.getAttribute('data-src'));
-        }
+        iframe.setAttribute('src', src);
       }
     }
 
-
-    function closeModal() {
-      if (!modal) return;
-
-
-      stopModalMedia();
-      modal.hidden = true;
-      document.documentElement.style.overflow = '';
+    function finishTransition() {
+      animations.forEach(function (animation) { animation.cancel(); });
+      animations = [];
+      panels.forEach(function (panel, index) {
+        panel.classList.remove('is-leaving');
+        panel.hidden = index !== activeIndex;
+        panel.removeAttribute('inert');
+        panel.removeAttribute('aria-hidden');
+      });
     }
 
+    function updateNavigation() {
+      navigation.hidden = panels.length < 2;
+      modalPrev.disabled = activeIndex <= 0;
+      modalNext.disabled = activeIndex >= panels.length - 1;
+    }
+
+    function showPanel(index, animate) {
+      index = Number(index);
+      if (!Number.isInteger(index) || index < 0 || index >= panels.length || index === activeIndex) return;
+      finishTransition();
+      var previousIndex = activeIndex;
+      var outgoing = panels[previousIndex];
+      var incoming = panels[index];
+      stopModalMedia();
+      activeIndex = index;
+      incoming.hidden = false;
+      updateNavigation();
+      var direction = index > previousIndex ? 1 : -1;
+      var canAnimate = animate && mobile.matches && outgoing && typeof incoming.animate === 'function'
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canAnimate) {
+        outgoing.classList.add('is-leaving');
+        outgoing.setAttribute('inert', '');
+        outgoing.setAttribute('aria-hidden', 'true');
+        content.scrollTop = 0;
+        var timing = { duration: 260, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'both' };
+        var outgoingAnimation = outgoing.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(' + (-direction * 100) + '%)' }
+        ], timing);
+        var incomingAnimation = incoming.animate([
+          { transform: 'translateX(' + (direction * 100) + '%)' },
+          { transform: 'translateX(0)' }
+        ], timing);
+        animations = [outgoingAnimation, incomingAnimation];
+        incomingAnimation.onfinish = function () {
+          if (animations.indexOf(incomingAnimation) !== -1) finishTransition();
+        };
+      } else {
+        finishTransition();
+        content.scrollTop = 0;
+      }
+      playPanel(incoming);
+    }
+
+    function openModal(index, button) {
+      if (!modal || !panels[Number(index)]) return;
+      if (modal.hidden) {
+        opener = button;
+        // Escape any transformed or clipped theme section ancestors on mobile.
+        portal = document.createElement('div');
+        portal.id = section.id + '-portal';
+        document.body.appendChild(portal);
+        portal.appendChild(modal);
+        modal.hidden = false;
+        lockScroll();
+        activeIndex = -1;
+      }
+      showPanel(index, false);
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeModal() {
+      if (!modal || modal.hidden) return;
+      stopModalMedia();
+      activeIndex = -1;
+      finishTransition();
+      modal.hidden = true;
+      touch = null;
+      suppressClickUntil = 0;
+      if (portal) {
+        section.appendChild(modal);
+        portal.remove();
+        portal = null;
+      }
+      unlockScroll();
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    function navigate(step) {
+      if (mobile.matches && modal && !modal.hidden) showPanel(activeIndex + step, true);
+    }
+
+    if (modal) {
+      modalPrev.addEventListener('click', function () { navigate(-1); });
+      modalNext.addEventListener('click', function () { navigate(1); });
+
+      content.addEventListener('touchstart', function (event) {
+        touch = null;
+        if (!mobile.matches || panels.length < 2 || event.touches.length !== 1
+          || event.target.closest('a, button, input, select, textarea')) return;
+        var point = event.touches[0];
+        if (event.target.tagName === 'VIDEO' && event.target.controls
+          && point.clientY > event.target.getBoundingClientRect().bottom - 52) return;
+        touch = { id: point.identifier, x: point.clientX, y: point.clientY, horizontal: false };
+      }, { passive: true });
+
+      content.addEventListener('touchmove', function (event) {
+        if (!touch || event.touches.length !== 1) { touch = null; return; }
+        var point = event.touches[0];
+        if (point.identifier !== touch.id) { touch = null; return; }
+        var dx = Math.abs(point.clientX - touch.x);
+        var dy = Math.abs(point.clientY - touch.y);
+        if (!touch.horizontal && dy > 12 && dy > dx) { touch = null; return; }
+        if (dx > 12 && dx > dy * 1.25) touch.horizontal = true;
+        if (touch.horizontal && event.cancelable) event.preventDefault();
+      }, { passive: false });
+
+      content.addEventListener('touchend', function (event) {
+        if (!touch) return;
+        var start = touch;
+        touch = null;
+        var point = Array.from(event.changedTouches).find(function (entry) { return entry.identifier === start.id; });
+        if (!point) return;
+        var dx = point.clientX - start.x;
+        var dy = point.clientY - start.y;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (event.cancelable) event.preventDefault();
+          suppressClickUntil = Date.now() + 350;
+          navigate(dx < 0 ? 1 : -1);
+        }
+      }, { passive: false });
+
+      content.addEventListener('touchcancel', function () { touch = null; }, { passive: true });
+      content.addEventListener('click', function (event) {
+        if (Date.now() < suppressClickUntil) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      }, true);
+
+      // The modal is temporarily portaled outside the section.
+      modal.addEventListener('click', function (event) {
+        var addButton = event.target.closest('[data-sv-add]');
+        if (addButton) {
+          event.preventDefault();
+          addToCart(addButton);
+        }
+      });
+    }
 
     if (track && prev) {
       prev.addEventListener('click', function () {
@@ -968,7 +1281,7 @@
 
       if (openButton) {
         event.preventDefault();
-        openModal(openButton.getAttribute('data-modal-index'));
+        openModal(openButton.getAttribute('data-modal-index'), openButton);
       }
 
 
@@ -989,11 +1302,21 @@
     }
 
 
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && modal && !modal.hidden) {
-        closeModal();
-      }
-    });
+    function onKeydown(event) {
+      if (!modal || modal.hidden) return;
+      if (event.key === 'Escape') closeModal();
+      if (event.key === 'ArrowLeft' && mobile.matches && !event.target.closest('video, input, textarea, select')) navigate(-1);
+      if (event.key === 'ArrowRight' && mobile.matches && !event.target.closest('video, input, textarea, select')) navigate(1);
+    }
+    document.addEventListener('keydown', onKeydown);
+
+    function onUnload(event) {
+      if (!event.target.contains(section)) return;
+      closeModal();
+      document.removeEventListener('keydown', onKeydown);
+      document.removeEventListener('shopify:section:unload', onUnload);
+    }
+    document.addEventListener('shopify:section:unload', onUnload);
   })();
 </script>
 
