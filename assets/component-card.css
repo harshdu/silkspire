@@ -276,6 +276,18 @@
   justify-self: flex-start;
 }
 
+.card__badge--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  max-width: calc(100% - 2.6rem);
+}
+
+.card__badge--stacked.right {
+  align-items: flex-end;
+}
+
 .card__badge.top {
   align-self: flex-start;
   grid-row-start: 1;
